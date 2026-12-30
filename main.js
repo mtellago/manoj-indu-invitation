@@ -31,6 +31,8 @@
   const entrance = document.getElementById('entrance');
   const openBtn = document.getElementById('openDoors');
   let ytPlayer = null;
+  let playerReady = false;
+  let pendingPlay = false;
   const SONG_START = 12; // skip Saregama intro
 
   window.onYouTubeIframeAPIReady = function() {
@@ -38,19 +40,40 @@
       height: '0',
       width: '0',
       videoId: 'Vt_vPDnOK0k',
-      playerVars: { autoplay: 0, controls: 0, modestbranding: 1, start: SONG_START, playsinline: 1 },
-      events: { onReady: function() {} }
+      playerVars: { autoplay: 0, controls: 0, modestbranding: 1, start: SONG_START, playsinline: 1, rel: 0 },
+      events: {
+        onReady: function() {
+          playerReady = true;
+          if (pendingPlay) {
+            pendingPlay = false;
+            startSong();
+          }
+        }
+      }
     });
   };
+
+  function startSong() {
+    if (!ytPlayer || !playerReady) return;
+    try {
+      ytPlayer.playVideo();
+      setTimeout(() => {
+        if (ytPlayer && ytPlayer.seekTo) ytPlayer.seekTo(SONG_START, true);
+      }, 400);
+    } catch (e) { /* ignore */ }
+  }
 
   function openDoors() {
     if (body.classList.contains('doors-open')) return;
     body.classList.add('doors-open');
-    // Play song without leaving the page
-    if (ytPlayer && ytPlayer.playVideo) {
-      ytPlayer.playVideo();
-      setTimeout(() => { if (ytPlayer.seekTo) ytPlayer.seekTo(SONG_START, true); }, 600);
+
+    // Play song reliably
+    if (playerReady) {
+      startSong();
+    } else {
+      pendingPlay = true;
     }
+
     setTimeout(() => {
       body.classList.remove('doors-closed');
       entrance.setAttribute('aria-hidden', 'true');
