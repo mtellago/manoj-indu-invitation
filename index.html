@@ -12,15 +12,21 @@
     <button id="langBtn" aria-label="Switch language">EN | తెలుగు</button>
   </div>
 
-  <!-- Entrance cover -->
+  <!-- Entrance cover with doors -->
   <div class="entrance-cover" id="entranceCover">
-    <div class="toranam" aria-hidden="true"></div>
-    <div class="lotus-deco" aria-hidden="true"></div>
-    <p class="invocation">॥ Shri Ganeshaya Namaha ॥</p>
-    <h1>Manoj & Indu</h1>
-    <p class="subtitle">Wedding Invitation</p>
-    <button id="openInvitation" class="open-btn">Open the Invitation</button>
-    <p class="song-note">🎵 Gogulu Gogulu will play</p>
+    <div class="doors">
+      <div class="door door-left"></div>
+      <div class="door door-right"></div>
+    </div>
+    <div class="entrance-content">
+      <div class="toranam" aria-hidden="true"></div>
+      <div class="lotus-deco" aria-hidden="true"></div>
+      <p class="invocation">॥ Shri Ganeshaya Namaha ॥</p>
+      <h1>Manoj & Indu</h1>
+      <p class="subtitle">Wedding Invitation</p>
+      <button id="openInvitation" class="open-btn">Open the Invitation</button>
+      <p class="song-note">🎵 Gogulu Gogulu will play</p>
+    </div>
   </div>
 
   <!-- Hidden YouTube player for audio -->
@@ -186,16 +192,21 @@
     }
 
     document.getElementById('openInvitation').addEventListener('click', function() {
+      const cover = document.getElementById('entranceCover');
+      cover.classList.add('opening');
+      // Start song
       if (player && player.playVideo) {
         player.playVideo();
-        // extra seek in case start param is ignored
         setTimeout(() => {
           if (player.seekTo) player.seekTo(SONG_START, true);
-        }, 400);
+        }, 600);
       }
-      document.getElementById('entranceCover').style.display = 'none';
-      document.getElementById('mainContent').style.display = 'block';
-      document.body.style.overflow = 'auto';
+      // Hide cover after doors open
+      setTimeout(() => {
+        cover.style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+        document.body.style.overflow = 'auto';
+      }, 1300);
     });
   </script>
 </body>
