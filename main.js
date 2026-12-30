@@ -83,6 +83,7 @@
     try { sessionStorage.setItem('doorsOpened', '1'); } catch (_) {}
   }
   openBtn.addEventListener('click', openDoors);
+  setTimeout(() => { const f = document.getElementById("rsvpFloat"); if (f) f.classList.add("show"); }, 2500);
   openBtn.focus({ preventScroll: true });
 
   // Returning in the same session (e.g. after reload): skip the doors.
