@@ -547,3 +547,31 @@ html[lang="te"] .event__month { white-space: normal; }
   .rsvp-float { bottom: 1rem; right: 1rem; padding: 0.7rem 1.1rem; }
 }
 
+
+/* ---------- event time color (palette fit) ---------- */
+.event__time {
+  color: #7a5c3a;
+  font-weight: 500;
+  margin: 0.4rem 0 0.7rem;
+  letter-spacing: 0.01em;
+  font-size: 0.98rem;
+}
+
+/* ---------- extra mobile polish ---------- */
+@media (max-width: 480px) {
+  .names { font-size: clamp(3.2rem, 14vw, 5.5rem); }
+  .hero__lede { font-size: 1rem; }
+  .event { padding-left: 36px; }
+  .event__body { padding: 1.1rem 1rem; }
+  .event__time { font-size: 0.92rem; }
+  .event__venue strong { font-size: 1.2rem; }
+  .event__venue span { font-size: 0.9rem; line-height: 1.4; }
+  .btn { padding: 0.7rem 1rem; font-size: 0.78rem; }
+  .rsvp-float { padding: 0.65rem 1rem; font-size: 0.7rem; bottom: 0.8rem; right: 0.8rem; }
+  .ganesha-hero { width: 110px; }
+}
+
+@media (max-width: 360px) {
+  .names { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+  .event__date { gap: 0 0.5rem; }
+}
