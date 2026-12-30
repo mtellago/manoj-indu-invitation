@@ -91,7 +91,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 500; margin: 0; line-he
 /* ---------- toranam & garlands ---------- */
 .toranam {
   position: absolute; top: 0; left: 0; right: 0; height: 104px; z-index: 4;
-  background: url("/assets/toranam.svg") repeat-x top center / 160px 104px;
+  background: url("assets/toranam.svg") repeat-x top center / 160px 104px;
   filter: drop-shadow(0 6px 6px rgba(0,0,0,.25));
   transform-origin: top; animation: sway 6s ease-in-out infinite;
 }
@@ -151,7 +151,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 500; margin: 0; line-he
 }
 .door__panels span:first-child, .door__panels span:nth-child(2) { border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
 .door__lotus {
-  background: url("/assets/lotus.svg") center / 70% auto no-repeat, linear-gradient(#5a2112, #451709) !important;
+  background: url("assets/lotus.svg") center / 70% auto no-repeat, linear-gradient(#5a2112, #451709) !important;
 }
 .door__ring {
   position: absolute; top: 72%; width: 34px; height: 34px; border-radius: 50%;
@@ -311,7 +311,7 @@ section { position: relative; padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 5v
   border-radius: 999px 999px 10px 10px;
   border: 1.5px solid var(--gold);
   background:
-    url("/assets/lotus.svg") center 82% / 40% auto no-repeat,
+    url("assets/lotus.svg") center 82% / 40% auto no-repeat,
     radial-gradient(circle at 50% 40%, rgba(224,165,38,.3), transparent 60%),
     linear-gradient(180deg, #6e1a1f, #3d0b0e);
   box-shadow: 0 0 0 8px rgba(217,169,78,.08), 0 0 0 9px rgba(217,169,78,.35), 0 30px 50px -20px rgba(0,0,0,.6);
