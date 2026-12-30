@@ -7,54 +7,78 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-.entrance-cover {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(180deg, #fdfaf6 0%, #f3ebe0 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  z-index: 200;
-  padding: 2rem;
-  overflow: hidden;
+/* Original temple doors from source */
+.entrance {
+  display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #6b1a1d 0%, #3a0a0d 55%, #200507 100%);
 }
-.doors {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
+.doorway {
+  position: absolute; inset: 70px clamp(44px, 10vw, 150px) 9% clamp(44px, 10vw, 150px);
+  perspective: 1800px; display: grid; grid-template-columns: 1fr 1fr;
+  border: 10px solid #2a0a08; border-bottom: 0;
+  border-radius: 46% 46% 0 0 / 22% 22% 0 0;
+  box-shadow: 0 0 0 3px #c9a96e, 0 0 0 14px #3a0e0a, 0 0 0 16px rgba(217,169,78,.55), 0 40px 80px rgba(0,0,0,.6);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, #fff1c9 0%, #f0c467 30%, #b26b1c 70%);
 }
 .door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: linear-gradient(135deg, #8b4513, #a0522d);
-  transition: transform 1.2s ease-in-out;
-  box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
+  position: relative; height: 100%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%, transparent 88%, rgba(0,0,0,.3)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #6a2a17, #4b1a0e 60%, #3a130a);
+  transition: transform 1.8s ease;
+  transform-style: preserve-3d;
+  padding: clamp(14px, 3vw, 34px);
+  display: flex;
 }
-.door-left { left: 0; border-right: 3px solid #c9a96e; }
-.door-right { right: 0; border-left: 3px solid #c9a96e; }
-.entrance-cover.opening .door-left { transform: translateX(-100%); }
-.entrance-cover.opening .door-right { transform: translateX(100%); }
-.entrance-content { position: relative; z-index: 2; }
-.entrance-cover h1 { font-size: 3.5rem; margin: 0.5rem 0; }
+.door--l { transform-origin: left center; border-right: 2px solid #1c0705; }
+.door--r { transform-origin: right center; border-left: 2px solid #1c0705; }
+.entrance.opening .door--l { transform: rotateY(-105deg); }
+.entrance.opening .door--r { transform: rotateY(105deg); }
+.door__panels {
+  flex: 1; display: grid; grid-template-rows: 1fr 1.6fr 1fr; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vw, 18px);
+}
+.door__panels span {
+  border: 2px solid rgba(217,169,78,.75); border-radius: 4px;
+  box-shadow: inset 0 0 0 5px #4b1a0e, inset 0 0 0 6px rgba(217,169,78,.4), inset 0 10px 24px rgba(0,0,0,.45);
+  background: radial-gradient(circle at 50% 50%, rgba(217,169,78,.28) 0 3px, transparent 4px) center / 18px 18px;
+}
+.door__panels span:first-child, .door__panels span:nth-child(2) { border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
+.door__lotus {
+  background: url("lotus.svg") center / 70% auto no-repeat, linear-gradient(#5a2112, #451709) !important;
+}
+.door__ring {
+  position: absolute; top: 72%; width: 34px; height: 34px; border-radius: 50%;
+  border: 5px solid #d9a94e; box-shadow: 0 3px 6px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,255,255,.4);
+}
+.door--l .door__ring { right: 10px; }
+.door--r .door__ring { left: 10px; }
+.entrance__seal {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 5; text-align: center; color: #f5e6c8;
+  padding: 2.2rem 2rem 2rem; min-width: min(320px, 78vw);
+  background: radial-gradient(circle, rgba(42,10,8,.92), rgba(42,10,8,.82));
+  border: 1px solid rgba(217,169,78,.6); border-radius: 200px 200px 18px 18px;
+  box-shadow: 0 0 0 6px rgba(42,10,8,.6), 0 30px 60px rgba(0,0,0,.6);
+}
+.entrance__title { margin: 0; font-size: 1.7rem; line-height: 1.3; color: #e6b84d; }
+.entrance__mono { font-style: italic; font-size: 2.6rem; margin: .1em 0 .8em; letter-spacing: .05em; }
+.entrance__mono span { color: #e6b84d; font-size: .7em; }
+.diya { position: absolute; bottom: 4%; width: 70px; height: 34px; z-index: 6; }
+.diya--l { left: 8%; }
+.diya--r { right: 8%; }
+.song-note { margin-top: 0.8rem; font-size: 0.85rem; color: #ccc; font-style: italic; }
 .open-btn {
-  margin-top: 1.5rem;
-  padding: 0.9rem 2rem;
-  background: var(--deep);
+  padding: 0.75rem 1.6rem;
+  background: #1a1a1a;
   color: white;
-  border: none;
+  border: 1px solid #c9a96e;
   border-radius: 999px;
-  font-size: 1.1rem;
+  font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
-.open-btn:hover { background: #333; }
-.song-note { margin-top: 1rem; font-size: 0.9rem; color: #888; font-style: italic; }
-body { overflow: hidden; } /* until opened */
+body { overflow: hidden; }
 
 .lang-toggle {
   position: fixed;

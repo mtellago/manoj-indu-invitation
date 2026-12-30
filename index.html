@@ -12,21 +12,34 @@
     <button id="langBtn" aria-label="Switch language">EN | తెలుగు</button>
   </div>
 
-  <!-- Entrance cover with doors -->
-  <div class="entrance-cover" id="entranceCover">
-    <div class="doors">
-      <div class="door door-left"></div>
-      <div class="door door-right"></div>
+  <!-- Entrance cover with original temple doors -->
+  <div class="entrance" id="entranceCover">
+    <div class="doorway">
+      <div class="door door--l" aria-hidden="true">
+        <div class="door__panels">
+          <span></span><span></span>
+          <span class="door__lotus"></span><span class="door__lotus"></span>
+          <span></span><span></span>
+        </div>
+        <i class="door__ring"></i>
+      </div>
+      <div class="door door--r" aria-hidden="true">
+        <div class="door__panels">
+          <span></span><span></span>
+          <span class="door__lotus"></span><span class="door__lotus"></span>
+          <span></span><span></span>
+        </div>
+        <i class="door__ring"></i>
+      </div>
+      <div class="entrance__seal">
+        <p class="entrance__title">Wedding Invitation</p>
+        <p class="entrance__mono">M <span>&</span> I</p>
+        <button class="open-btn" id="openInvitation" type="button">Open the Invitation</button>
+        <p class="song-note">🎵 Gogulu Gogulu will play</p>
+      </div>
     </div>
-    <div class="entrance-content">
-      <div class="toranam" aria-hidden="true"></div>
-      <div class="lotus-deco" aria-hidden="true"></div>
-      <p class="invocation">॥ Shri Ganeshaya Namaha ॥</p>
-      <h1>Manoj & Indu</h1>
-      <p class="subtitle">Wedding Invitation</p>
-      <button id="openInvitation" class="open-btn">Open the Invitation</button>
-      <p class="song-note">🎵 Gogulu Gogulu will play</p>
-    </div>
+    <div class="diya diya--l" aria-hidden="true"><i></i></div>
+    <div class="diya diya--r" aria-hidden="true"><i></i></div>
   </div>
 
   <!-- Hidden YouTube player for audio -->
@@ -194,19 +207,17 @@
     document.getElementById('openInvitation').addEventListener('click', function() {
       const cover = document.getElementById('entranceCover');
       cover.classList.add('opening');
-      // Start song
       if (player && player.playVideo) {
         player.playVideo();
         setTimeout(() => {
           if (player.seekTo) player.seekTo(SONG_START, true);
         }, 600);
       }
-      // Hide cover after doors open
       setTimeout(() => {
         cover.style.display = 'none';
         document.getElementById('mainContent').style.display = 'block';
         document.body.style.overflow = 'auto';
-      }, 1300);
+      }, 1800);
     });
   </script>
 </body>
