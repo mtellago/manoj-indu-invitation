@@ -34,8 +34,11 @@
 }
 .door--l { transform-origin: left center; border-right: 2px solid #1c0705; }
 .door--r { transform-origin: right center; border-left: 2px solid #1c0705; }
-.entrance.opening .door--l { transform: rotateY(-105deg); }
-.entrance.opening .door--r { transform: rotateY(105deg); }
+.entrance.opening .door--l { transform: rotateY(-108deg); }
+.entrance.opening .door--r { transform: rotateY(108deg); }
+.entrance.opening .entrance__seal { opacity: 0; transform: translate(-50%, -40%) scale(.96); pointer-events: none; transition: opacity .6s, transform .6s; }
+.entrance.opening { opacity: 0; visibility: hidden; transition: opacity 1s .9s ease, visibility 0s 2s; }
+body.doors-open { overflow: auto; }
 .door__panels {
   flex: 1; display: grid; grid-template-rows: 1fr 1.6fr 1fr; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vw, 18px);
 }

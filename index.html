@@ -207,17 +207,16 @@
     document.getElementById('openInvitation').addEventListener('click', function() {
       const cover = document.getElementById('entranceCover');
       cover.classList.add('opening');
+      document.body.classList.add('doors-open');
       if (player && player.playVideo) {
         player.playVideo();
         setTimeout(() => {
           if (player.seekTo) player.seekTo(SONG_START, true);
-        }, 600);
+        }, 800);
       }
       setTimeout(() => {
-        cover.style.display = 'none';
         document.getElementById('mainContent').style.display = 'block';
-        document.body.style.overflow = 'auto';
-      }, 1800);
+      }, 600);
     });
   </script>
 </body>
