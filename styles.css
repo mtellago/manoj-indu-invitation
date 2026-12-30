@@ -575,3 +575,62 @@ html[lang="te"] .event__month { white-space: normal; }
   .names { font-size: clamp(2.8rem, 13vw, 4.5rem); }
   .event__date { gap: 0 0.5rem; }
 }
+
+/* ---------- Ornate families card ---------- */
+.families-card {
+  max-width: 420px;
+  margin: 2rem auto 0;
+  background: #fdf8f0;
+  border: 12px solid #4a0e12;
+  border-image: linear-gradient(135deg, #8b6914, #d4af37, #8b6914) 1;
+  padding: 2.2rem 1.6rem;
+  position: relative;
+  box-shadow: 0 0 0 2px #d4af37, 0 0 0 14px #4a0e12;
+}
+.families-card::before,
+.families-card::after {
+  content: "";
+  position: absolute;
+  width: 24px; height: 24px;
+  border: 2px solid #d4af37;
+  pointer-events: none;
+}
+.families-card::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.families-card::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+.family-block { text-align: center; padding: 0.8rem 0; }
+.family-block__role {
+  font-family: var(--f-caps);
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  color: #8b6914;
+  margin-bottom: 0.4rem;
+}
+.family-block__name {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  font-weight: 400;
+  color: #8b6914;
+  margin: 0.2rem 0 0.6rem;
+  font-style: italic;
+}
+.family-block__parents {
+  color: #4a0e12;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.family-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 1.2rem 0;
+  position: relative;
+}
+.family-divider::after {
+  content: "✦";
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fdf8f0;
+  color: #d4af37;
+  padding: 0 0.4rem;
+  font-size: 0.7rem;
+}
