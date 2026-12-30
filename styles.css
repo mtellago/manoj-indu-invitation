@@ -516,3 +516,4 @@ html[lang="te"] :is(.field label, .field legend) { font-size: .92rem; }
 html[lang="te"] .field .pill { font-size: 1rem; }
 html[lang="te"] .event__month { white-space: normal; }
 .ganesha-hero { width: 140px; height: auto; margin: 0 auto 0.6rem; display: block; filter: drop-shadow(0 2px 6px rgba(201,169,110,0.3)); }
+.event__time { color: var(--turmeric); font-weight: 500; margin: 0.3rem 0 0.6rem; letter-spacing: 0.02em; }
