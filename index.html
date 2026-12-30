@@ -1,19 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manoj weds Indu · 21 February 2027</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="meta.title">Manoj weds Indu · 21 February 2027</title>
+  <meta name="description" content="Wedding invitation for Manoj & Indu. Haldi, Reception and the Subha Muhurtham in Texas, 18–21 February 2027." data-i18n-attr="content:meta.description" />
+  <meta property="og:title" content="Manoj weds Indu · Wedding Invitation" />
+  <meta property="og:description" content="Join us for the wedding of Manoj & Indu on Sunday, 21 February 2027 at Prism at Las Colinas, Texas." />
+  <meta name="theme-color" content="#4a0e12" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Spectral:ital,wght@0,300;0,400;1,300&family=Tiro+Telugu&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Hold the first paint for returning Telugu readers so English doesn't flash.
+      try { if (localStorage.getItem('lang') === 'te') d.classList.add('i18n-pending'); } catch (_) {}
+    })(document.documentElement);
+  </script>
 </head>
-<body>
-  <div class="petals" id="petals" aria-hidden="true"></div>
-  <div class="lang-toggle">
-    <button id="langBtn" aria-label="Switch language">EN | తెలుగు</button>
+<body class="doors-closed">
+
+  <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
   </div>
 
-  <!-- Entrance cover with original temple doors -->
-  <div class="entrance" id="entranceCover">
+  <!-- ============ ENTRANCE: temple doors ============ -->
+  <div class="entrance" id="entrance" aria-label="Invitation entrance" data-i18n-attr="aria-label:entrance.label">
+    <div class="toranam" aria-hidden="true"></div>
+    <div class="garland garland--l" aria-hidden="true"></div>
+    <div class="garland garland--r" aria-hidden="true"></div>
+
     <div class="doorway">
       <div class="door door--l" aria-hidden="true">
         <div class="door__panels">
@@ -31,193 +51,320 @@
         </div>
         <i class="door__ring"></i>
       </div>
+
       <div class="entrance__seal">
-        <p class="entrance__title">Wedding Invitation</p>
-        <p class="entrance__mono">M <span>&</span> I</p>
-        <button class="open-btn" id="openInvitation" type="button">Open the Invitation</button>
-        <p class="song-note">🎵 Gogulu Gogulu will play</p>
+        <p class="entrance__title" data-i18n="entrance.title">Wedding Invitation</p>
+        <p class="entrance__mono" data-i18n-html="entrance.mono">M <span>&amp;</span> I</p>
+        <button class="btn btn--gold" id="openDoors" type="button" data-i18n="entrance.open">Open the invitation</button>
       </div>
     </div>
+
     <div class="diya diya--l" aria-hidden="true"><i></i></div>
     <div class="diya diya--r" aria-hidden="true"><i></i></div>
   </div>
 
-  <!-- Hidden YouTube player for audio -->
-  <div id="player" style="display:none;"></div>
+  <!-- Hidden YouTube player (does not navigate away) -->
+  <div id="yt-player" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;"></div>
 
-  <header class="hero" id="mainContent" style="display:none;">
-    <div class="toranam" aria-hidden="true"></div>
-    <div class="lotus-deco" aria-hidden="true"></div>
-    <p class="invocation" data-en="॥ Shri Ganeshaya Namaha ॥" data-te="॥ శ్రీ గణేశాయ నమః ॥">॥ Shri Ganeshaya Namaha ॥</p>
-    <p class="blessings" data-en="With the blessings of our elders & the Almighty" data-te="మా పెద్దలు & భగవంతుని ఆశీర్వాదాలతో">With the blessings of our elders & the Almighty</p>
-    <h1 data-en="Manoj & Indu" data-te="మనోజ్ & ఇందు">Manoj & Indu</h1>
-    <p class="subtitle" data-en="invite you to celebrate their wedding" data-te="తమ వివాహ వేడుకకు మిమ్మల్ని ఆహ్వానిస్తున్నాము">invite you to celebrate their wedding</p>
-    <p class="date">21 February 2027</p>
-    <a href="#events" class="scroll-btn" data-en="Scroll to Events" data-te="ఈవెంట్స్‌కు స్క్రోల్ చేయండి">Scroll to Events</a>
-  </header>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
 
-  <section id="events" class="events">
-    <h2 data-en="Wedding Events" data-te="వివాహ కార్యక్రమాలు">Wedding Events</h2>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="toranam toranam--static" aria-hidden="true"></div>
 
-    <div class="event-card">
-      <img src="haldi.png" alt="Haldi ceremony" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Haldi" data-te="హల్దీ">Haldi</h3>
-        <p class="time" data-en="9:00 AM" data-te="ఉదయం 9:00">9:00 AM</p>
-        <p class="location" data-en="Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126" data-te="రిట్జ్ ఆన్ బఫలో క్రీక్<br>10527 హెల్మ్స్ ట్రైల్, ఫోర్నీ, TX 75126">Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+-+Manoj+%26+Indu&dates=20270221T140000Z/20270221T150000Z&details=Haldi+ceremony&location=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
+      <div class="hero__grid">
+        <div class="hero__words">
+          <p class="hero__invoke reveal" data-i18n="hero.invoke">Shri Ganeshaya Namaha</p>
+          <p class="eyebrow reveal" data-i18n="hero.blessings">With the blessings of our elders &amp; the Almighty</p>
+
+          <h1 class="names reveal">
+            <span class="names__one" data-i18n="name.groom">Manoj</span>
+            <span class="names__amp">&amp;</span>
+            <span class="names__two" data-i18n="name.bride">Indu</span>
+          </h1>
+
+          <p class="hero__lede reveal" data-i18n="hero.lede">invite you to share the joy of their kalyanam: three days of turmeric, music and the sacred fire in Texas.</p>
+
+          <a class="scroll-cue reveal" href="#families">
+            <span data-i18n="hero.scroll">Scroll</span><i></i>
+          </a>
+        </div>
+
+        <div class="hero__shrine reveal">
+          <div class="arch">
+            <svg class="kalash" viewBox="0 0 200 260" role="img" aria-label="A brass kalasham with mango leaves and a coconut" data-i18n-attr="aria-label:hero.kalash">
+              <defs>
+                <linearGradient id="brass" x1="0" x2="1">
+                  <stop offset="0" stop-color="#8a5a1c"/><stop offset=".35" stop-color="#f1c867"/>
+                  <stop offset=".6" stop-color="#d49a36"/><stop offset="1" stop-color="#7a4b14"/>
+                </linearGradient>
+                <linearGradient id="kleaf" x1="0" x2="1">
+                  <stop offset="0" stop-color="#2c5420"/><stop offset=".5" stop-color="#5a8c39"/><stop offset="1" stop-color="#2c5420"/>
+                </linearGradient>
+                <radialGradient id="coco" cx=".4" cy=".3" r=".8">
+                  <stop offset="0" stop-color="#a87443"/><stop offset="1" stop-color="#5a3519"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(100 118)">
+                <g class="kalash__leaves">
+                  <path transform="rotate(-62)" d="M0 0 C13 -22 13 -58 0 -80 C-13 -58 -13 -22 0 0Z" fill="url(#kleaf)"/>
+                  <path transform="rotate(-32)" d="M0 0 C13 -22 13 -62 0 -86 C-13 -62 -13 -22 0 0Z" fill="url(#kleaf)"/>
+                  <path transform="rotate(32)" d="M0 0 C13 -22 13 -62 0 -86 C-13 -62 -13 -22 0 0Z" fill="url(#kleaf)"/>
+                  <path transform="rotate(62)" d="M0 0 C13 -22 13 -58 0 -80 C-13 -58 -13 -22 0 0Z" fill="url(#kleaf)"/>
+                </g>
+              </g>
+              <ellipse cx="100" cy="84" rx="27" ry="32" fill="url(#coco)"/>
+              <path d="M88 60 Q100 44 112 60" fill="none" stroke="#5a3519" stroke-width="3"/>
+              <path d="M84 78 Q100 70 116 78" fill="none" stroke="#c8963e" stroke-width="2.4"/>
+              <circle cx="100" cy="95" r="4" fill="#b3201f"/>
+              <rect x="74" y="112" width="52" height="14" rx="4" fill="url(#brass)"/>
+              <path d="M70 128 C22 150 22 222 72 242 L128 242 C178 222 178 150 130 128 Z" fill="url(#brass)"/>
+              <path d="M44 170 Q100 186 156 170" fill="none" stroke="#7a4b14" stroke-width="2"/>
+              <path d="M40 186 Q100 204 160 186" fill="none" stroke="#7a4b14" stroke-width="2"/>
+              <g fill="#b3201f"><circle cx="70" cy="200" r="4"/><circle cx="100" cy="206" r="5"/><circle cx="130" cy="200" r="4"/></g>
+              <g fill="#f2b40f"><circle cx="85" cy="203" r="3"/><circle cx="115" cy="203" r="3"/></g>
+              <path d="M100 140 L100 164 M94 142 Q100 156 106 142" stroke="#fff4d6" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="100" cy="246" rx="44" ry="7" fill="#6b4113"/>
+            </svg>
+          </div>
+          <div class="datestamp">
+            <span class="datestamp__dow" data-i18n="hero.day">Sunday</span>
+            <span class="datestamp__date">21 · 02 · 2027</span>
+            <span class="datestamp__place" data-i18n="hero.place">Prism at Las Colinas, Texas</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="event-card">
-      <img src="mehendi.png" alt="Mehendi ceremony" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Mehendi" data-te="మెహెందీ">Mehendi</h3>
-        <p class="time" data-en="7:00 PM" data-te="సాయంత్రం 7:00">7:00 PM</p>
-        <p class="location" data-en="Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126" data-te="రిట్జ్ ఆన్ బఫలో క్రీక్<br>10527 హెల్మ్స్ ట్రైల్, ఫోర్నీ, TX 75126">Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehendi+-+Manoj+%26+Indu&dates=20270221T000000Z/20270221T020000Z&details=Mehendi+ceremony&location=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
+      <div class="countdown reveal" id="countdown" aria-live="polite">
+        <p class="countdown__label" data-i18n="countdown.label">Until the Subha Muhurtham</p>
+        <div class="countdown__units">
+          <div><b data-unit="days">--</b><span data-i18n="countdown.days">Days</span></div>
+          <div><b data-unit="hours">--</b><span data-i18n="countdown.hours">Hours</span></div>
+          <div><b data-unit="minutes">--</b><span data-i18n="countdown.minutes">Minutes</span></div>
+          <div><b data-unit="seconds">--</b><span data-i18n="countdown.seconds">Seconds</span></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="event-card">
-      <h3 data-en="Sangeeth" data-te="సంగీత్">Sangeeth</h3>
-      <p class="time" data-en="7:00 PM – 12:00 AM" data-te="సాయంత్రం 7:00 – అర్ధరాత్రి 12:00">7:00 PM – 12:00 AM</p>
-      <p class="location" data-en="Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126" data-te="రిట్జ్ ఆన్ బఫలో క్రీక్<br>10527 హెల్మ్స్ ట్రైల్, ఫోర్నీ, TX 75126">Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126</p>
-    </div>
+    <!-- ============ FAMILIES ============ -->
+    <section class="families dark" id="families">
+      <header class="section-head reveal">
+        <p class="section-head__pre" data-i18n="families.pre">With the blessings of both families</p>
+        <h2 data-i18n="families.title">Two families, one muhurtham</h2>
+        <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+      </header>
 
-    <div class="event-card">
-      <img src="pelli-koduku.png" alt="Pelli Koduku" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Pelli Koduku" data-te="పెళ్లి కొడుకు">Pelli Koduku</h3>
-        <p class="date-small">20 February 2027</p>
-        <p class="time" data-en="9:00 AM – 12:00 PM" data-te="ఉదయం 9:00 – మధ్యాహ్నం 12:00">9:00 AM – 12:00 PM</p>
-        <p class="location" data-en="1379 Eldridge Pond Street<br>Forney, TX 75126" data-te="1379 ఎల్డ్రిడ్జ్ పాండ్ స్ట్రీట్<br>ఫోర్నీ, TX 75126">1379 Eldridge Pond Street<br>Forney, TX 75126</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=1379+Eldridge+Pond+Street,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pelli+Koduku+-+Manoj+%26+Indu&dates=20270220T140000Z/20270220T170000Z&details=Pelli+Koduku&location=1379+Eldridge+Pond+Street,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
+      <div class="families__grid">
+        <article class="person reveal">
+          <div class="person__arch" aria-hidden="true"><span data-i18n="groom.initial">M</span></div>
+          <p class="person__role" data-i18n="groom.role">The Groom</p>
+          <h3><small data-i18n="groom.honorific">Chi.</small> <span data-i18n="name.groom">Manoj</span></h3>
+          <p class="person__parents" data-i18n-html="groom.parents">Son of<br /><strong>Anuradha &amp; Sailu Tella Gorla</strong></p>
+        </article>
+
+        <div class="families__knot reveal" aria-hidden="true">
+          <svg viewBox="0 0 120 220" fill="none" stroke="#d9a94e" stroke-width="1.6">
+            <path d="M60 0 V70"/>
+            <circle cx="60" cy="96" r="22"/>
+            <circle cx="60" cy="96" r="12" fill="#d9a94e" stroke="none" opacity=".9"/>
+            <path d="M38 96 H10 M82 96 H110"/>
+            <path d="M60 118 V220" stroke-dasharray="2 6"/>
+          </svg>
+          <p data-i18n="families.mantra">Mangalyam Tantunanena</p>
+        </div>
+
+        <article class="person person--bride reveal">
+          <div class="person__arch" aria-hidden="true"><span data-i18n="bride.initial">I</span></div>
+          <p class="person__role" data-i18n="bride.role">The Bride</p>
+          <h3><small data-i18n="bride.honorific">Chi. La. Sow.</small> <span data-i18n="name.bride">Indu</span></h3>
+          <p class="person__parents" data-i18n-html="bride.parents">Daughter of<br /><strong>Vindya Rani &amp; Raghunath Rao Meesala</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="events" id="events">
+      <header class="section-head reveal">
+        <h2 data-i18n="events.title">The celebrations</h2>
+        <p class="section-head__sub" data-i18n="events.sub">Three days in February. Timings will be shared closer to the date.</p>
+        <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+      </header>
+
+      <ol class="timeline">
+        <li class="event event--haldi reveal">
+          <div class="event__date">
+            <span class="event__num" data-i18n="haldi.num">I</span>
+            <span class="event__day">18</span>
+            <span class="event__month" data-i18n="haldi.date">Feb · Thursday</span>
+          </div>
+          <div class="event__body">
+            <h3 data-i18n="haldi.title">Haldi</h3>
+            <p class="event__desc" data-i18n="haldi.desc">Turmeric, laughter and a lot of yellow. Dress to get a little messy.</p>
+            <p class="event__venue"><strong data-i18n="events.rutz">Ritz on Buffalo Creek</strong><span data-i18n="events.texas">Texas</span></p>
+            <div class="event__actions">
+              <a class="btn btn--line" target="_blank" rel="noopener" data-maps="Ritz on Buffalo Creek, 10527 Helms Trail, Forney, TX 75126" data-i18n="events.directions">Get directions</a>
+              <a class="btn btn--ghost" target="_blank" rel="noopener" data-cal="haldi" data-i18n="events.calendar">Add to calendar</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="event event--reception reveal">
+          <div class="event__date">
+            <span class="event__num" data-i18n="reception.num">II</span>
+            <span class="event__day">19</span>
+            <span class="event__month" data-i18n="reception.date">Feb · Friday</span>
+          </div>
+          <div class="event__body">
+            <h3 data-i18n="reception.title">Reception</h3>
+            <p class="event__desc" data-i18n="reception.desc">An evening of dinner, music and dancing to welcome everyone to the celebrations.</p>
+            <p class="event__venue"><strong data-i18n="events.prism">Prism at Las Colinas</strong><span data-i18n="events.irving">Irving, Texas</span></p>
+            <div class="event__actions">
+              <a class="btn btn--line" target="_blank" rel="noopener" data-maps="Prism at Las Colinas, Irving, Texas" data-i18n="events.directions">Get directions</a>
+              <a class="btn btn--ghost" target="_blank" rel="noopener" data-cal="reception" data-i18n="events.calendar">Add to calendar</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="event event--wedding reveal">
+          <div class="event__date">
+            <span class="event__num" data-i18n="wedding.num">III</span>
+            <span class="event__day">21</span>
+            <span class="event__month" data-i18n="wedding.date">Feb · Sunday</span>
+          </div>
+          <div class="event__body">
+            <p class="event__pre" data-i18n="wedding.pre">Subha Muhurtham</p>
+            <h3 data-i18n="wedding.title">The Wedding</h3>
+            <p class="event__desc" data-i18n="wedding.desc">Jeelakarra-bellam, talambralu and the seven steps around the sacred fire.</p>
+            <p class="event__venue"><strong data-i18n="events.prism">Prism at Las Colinas</strong><span data-i18n="events.irving">Irving, Texas</span></p>
+            <div class="event__actions">
+              <a class="btn btn--line" target="_blank" rel="noopener" data-maps="Prism at Las Colinas, Irving, Texas" data-i18n="events.directions">Get directions</a>
+              <a class="btn btn--ghost" target="_blank" rel="noopener" data-cal="wedding" data-i18n="events.calendar">Add to calendar</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SAPTAPADI ============ -->
+    <section class="saptapadi dark" id="saptapadi">
+      <header class="section-head reveal">
+        <p class="section-head__pre" data-i18n="steps.pre">Saptapadi</p>
+        <h2 data-i18n="steps.title">Seven steps together</h2>
+        <p class="section-head__sub" data-i18n="steps.sub">Seven steps, seven promises, one lifetime, with Agni as witness.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="reveal"><span data-i18n="steps.n1">1</span><p data-i18n="steps.t1">For nourishment, so our home never knows hunger.</p></li>
+        <li class="reveal"><span data-i18n="steps.n2">2</span><p data-i18n="steps.t2">For strength of body, mind and spirit.</p></li>
+        <li class="reveal"><span data-i18n="steps.n3">3</span><p data-i18n="steps.t3">For prosperity, earned honestly and shared.</p></li>
+        <li class="reveal"><span data-i18n="steps.n4">4</span><p data-i18n="steps.t4">For happiness, and respect for both our families.</p></li>
+        <li class="reveal"><span data-i18n="steps.n5">5</span><p data-i18n="steps.t5">For the children and generations to come.</p></li>
+        <li class="reveal"><span data-i18n="steps.n6">6</span><p data-i18n="steps.t6">For long life, through every season.</p></li>
+        <li class="reveal"><span data-i18n="steps.n7">7</span><p data-i18n="steps.t7">For friendship, as lifelong companions.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp__card reveal">
+        <header class="section-head section-head--left">
+          <p class="section-head__pre" data-i18n="rsvp.pre">Your presence is our joy</p>
+          <h2 data-i18n="rsvp.title">Kindly reply</h2>
+          <p class="section-head__sub" data-i18n="rsvp.sub">Let us know which celebrations you can join.</p>
+        </header>
+
+        <form class="form" id="rsvpForm" name="rsvp" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="rsvp" />
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+          <div class="field">
+            <label for="f-name" data-i18n="rsvp.name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <small class="field__err" data-err="name" data-i18n="rsvp.nameErr">Please tell us your name.</small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email" data-i18n="rsvp.email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+              <small class="field__err" data-err="email" data-i18n="rsvp.emailErr">Please enter a valid email.</small>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n-html="rsvp.phone">Phone <em>(optional)</em></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+
+          <fieldset class="field choice">
+            <legend data-i18n="rsvp.attending">Will you join us?</legend>
+            <label class="pill"><input type="radio" name="attending" value="Joyfully attending" required /><span data-i18n="rsvp.yes">Joyfully attending</span></label>
+            <label class="pill"><input type="radio" name="attending" value="Regretfully unable" /><span data-i18n="rsvp.no">Sending blessings from afar</span></label>
+            <small class="field__err" data-err="attending" data-i18n="rsvp.attendingErr">Please choose one.</small>
+          </fieldset>
+
+          <div class="attending-only" id="attendingOnly">
+            <fieldset class="field choice">
+              <legend data-i18n="rsvp.which">Which celebrations?</legend>
+              <label class="pill"><input type="checkbox" name="haldi" value="Yes" /><span data-i18n="rsvp.haldi">Haldi · 18 Feb</span></label>
+              <label class="pill"><input type="checkbox" name="reception" value="Yes" /><span data-i18n="rsvp.reception">Reception · 19 Feb</span></label>
+              <label class="pill"><input type="checkbox" name="wedding" value="Yes" /><span data-i18n="rsvp.wedding">Wedding · 21 Feb</span></label>
+              <small class="field__err" data-err="events" data-i18n="rsvp.eventsErr">Pick at least one celebration.</small>
+            </fieldset>
+
+            <div class="field field--short">
+              <label for="f-guests" data-i18n="rsvp.guests">Number of guests, including you</label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer guests" data-i18n-attr="aria-label:rsvp.fewer">−</button>
+                <input id="f-guests" name="guests" type="number" min="1" max="12" value="1" inputmode="numeric" />
+                <button type="button" data-step="1" aria-label="More guests" data-i18n-attr="aria-label:rsvp.more">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-msg" data-i18n-html="rsvp.message">Blessings for the couple <em>(optional)</em></label>
+            <textarea id="f-msg" name="message" rows="3"></textarea>
+          </div>
+
+          <p class="form__error" id="formError" role="alert" hidden data-i18n="rsvp.error">Your reply couldn't be sent. Please check your connection and try again.</p>
+
+          <button class="btn btn--maroon btn--wide" type="submit" id="rsvpSubmit">
+            <span class="btn__label" data-i18n="rsvp.send">Send my reply</span>
+          </button>
+        </form>
+
+        <div class="rsvp__done" id="rsvpDone" hidden tabindex="-1">
+          <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#8e1b1b" stroke-width="1.6">
+            <g transform="translate(60 60)">
+              <circle r="8" fill="#e0a526" stroke="none"/>
+              <g id="kp"><path d="M0 -12 C10 -24 10 -40 0 -50 C-10 -40 -10 -24 0 -12Z"/></g>
+              <use href="#kp" transform="rotate(45)"/><use href="#kp" transform="rotate(90)"/><use href="#kp" transform="rotate(135)"/>
+              <use href="#kp" transform="rotate(180)"/><use href="#kp" transform="rotate(225)"/><use href="#kp" transform="rotate(270)"/><use href="#kp" transform="rotate(315)"/>
+            </g>
+            <g fill="#8e1b1b" stroke="none"><circle cx="60" cy="4" r="2"/><circle cx="116" cy="60" r="2"/><circle cx="60" cy="116" r="2"/><circle cx="4" cy="60" r="2"/></g>
+          </svg>
+          <h3 id="doneTitle" data-i18n="rsvp.doneTitle">Thank you!</h3>
+          <p id="doneText" data-i18n="rsvp.doneText">Your reply has reached the families. We can't wait to celebrate with you.</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="event-card">
-      <img src="pelli-kuuthuru.png" alt="Pelli Kuuthuru" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Pelli Kuuthuru" data-te="పెళ్లి కూతురు">Pelli Kuuthuru</h3>
-        <p class="time" data-en="9:00 AM – 12:00 PM" data-te="ఉదయం 9:00 – మధ్యాహ్నం 12:00">9:00 AM – 12:00 PM</p>
-        <p class="location" data-en="1271 Binfield Drive<br>Forney, TX 75126" data-te="1271 బిన్‌ఫీల్డ్ డ్రైవ్<br>ఫోర్నీ, TX 75126">1271 Binfield Drive<br>Forney, TX 75126</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=1271+Binfield+Drive,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pelli+Kuuthuru+-+Manoj+%26+Indu&dates=20270220T140000Z/20270220T170000Z&details=Pelli+Kuuthuru&location=1271+Binfield+Drive,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
-        </div>
+    <!-- ============ CLOSING ============ -->
+    <section class="closing dark" id="closing">
+      <div class="closing__inner reveal">
+        <p class="closing__thanks" data-i18n="closing.thanks">With gratitude for your love and blessings,</p>
+        <p class="closing__see" data-i18n-html="closing.see">See you on <span>21 · 02 · 2027</span></p>
+        <p class="closing__from" data-i18n-html="closing.from">The Tella Gorla &amp; Meesala families</p>
+        <p class="closing__invite" data-i18n="closing.invite">We warmly request you to join us with your family and loved ones, and bless the bride and groom.</p>
+        <p class="closing__shubham" data-i18n="closing.shubham">Shubham</p>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="event-card highlight">
-      <img src="wedding.png" alt="Wedding ceremony" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Wedding Ceremony" data-te="వివాహం">Wedding Ceremony</h3>
-        <p class="date-small">21 February 2027</p>
-        <p class="location" data-en="Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126" data-te="రిట్జ్ ఆన్ బఫలో క్రీక్<br>10527 హెల్మ్స్ ట్రైల్, ఫోర్నీ, TX 75126">Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+-+Manoj+%26+Indu&dates=20270221T140000Z/20270221T170000Z&details=Wedding+Ceremony&location=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="event-card highlight">
-      <img src="reception.png" alt="Reception" class="event-img">
-      <div class="event-content">
-        <h3 data-en="Reception" data-te="రిసెప్షన్">Reception</h3>
-        <p class="date-small">21 February 2027</p>
-        <p class="location" data-en="Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126<br>United States" data-te="రిట్జ్ ఆన్ బఫలో క్రీక్<br>10527 హెల్మ్స్ ట్రైల్, ఫోర్నీ, TX 75126<br>యునైటెడ్ స్టేట్స్">Ritz on Buffalo Creek<br>10527 Helms Trail, Forney, TX 75126<br>United States</p>
-        <div class="event-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-map" data-en="Maps" data-te="మ్యాప్స్">Maps</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Reception+-+Manoj+%26+Indu&dates=20270221T180000Z/20270222T010000Z&details=Wedding+Reception&location=Ritz+on+Buffalo+Creek,+10527+Helms+Trail,+Forney,+TX+75126" target="_blank" class="btn-cal" data-en="Add to Calendar" data-te="క్యాలెండర్‌కు జోడించండి">Add to Calendar</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="rsvp" class="rsvp">
-    <h2 data-en="RSVP" data-te="ఆర్ఎస్వీపీ">RSVP</h2>
-    <form name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="rsvp">
-      <p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
-
-      <label data-en="Name" data-te="పేరు"><input type="text" name="name" required></label>
-      <label data-en="Email" data-te="ఇమెయిల్"><input type="email" name="email" required></label>
-      <label data-en="Phone" data-te="ఫోన్"><input type="tel" name="phone"></label>
-
-      <div class="radio-group">
-        <span data-en="Will you attend?" data-te="మీరు హాజరవుతారా?">Will you attend?</span>
-        <label><input type="radio" name="attending" value="Yes" required> <span data-en="Yes" data-te="అవును">Yes</span></label>
-        <label><input type="radio" name="attending" value="No"> <span data-en="No" data-te="లేదు">No</span></label>
-      </div>
-
-      <div class="checkboxes">
-        <span data-en="Events attending" data-te="హాజరయ్యే కార్యక్రమాలు">Events attending</span>
-        <label><input type="checkbox" name="haldi"> <span data-en="Haldi" data-te="హల్దీ">Haldi</span></label>
-        <label><input type="checkbox" name="reception"> <span data-en="Reception" data-te="రిసెప్షన్">Reception</span></label>
-        <label><input type="checkbox" name="wedding"> <span data-en="Wedding" data-te="వివాహం">Wedding</span></label>
-      </div>
-
-      <label data-en="Number of guests" data-te="అతిథుల సంఖ్య"><input type="number" name="guests" min="1" value="1"></label>
-      <label data-en="Message" data-te="సందేశం"><textarea name="message" rows="3"></textarea></label>
-
-      <button type="submit" data-en="Send RSVP" data-te="ఆర్ఎస్వీపీ పంపండి">Send RSVP</button>
-    </form>
-  </section>
-
-  <footer>
-    <p data-en="With love, Manoj & Indu" data-te="ప్రేమతో, మనోజ్ & ఇందు">With love, Manoj & Indu</p>
-  </footer>
-
-  <script src="script.js"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script>
-    let player;
-    const SONG_START = 12; // seconds – skip Saregama Carvaan intro (adjust if needed)
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('player', {
-        height: '0',
-        width: '0',
-        videoId: 'Vt_vPDnOK0k',
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          modestbranding: 1,
-          start: SONG_START
-        },
-        events: {
-          onReady: function() {
-            // ready
-          }
-        }
-      });
-    }
-
-    document.getElementById('openInvitation').addEventListener('click', function() {
-      const cover = document.getElementById('entranceCover');
-      cover.classList.add('opening');
-      document.body.classList.add('doors-open');
-      if (player && player.playVideo) {
-        player.playVideo();
-        setTimeout(() => {
-          if (player.seekTo) player.seekTo(SONG_START, true);
-        }, 800);
-      }
-      setTimeout(() => {
-        document.getElementById('mainContent').style.display = 'block';
-      }, 600);
-    });
-  </script>
+  <script src="/i18n.js" onerror="document.documentElement.classList.remove('i18n-pending')"></script>
+  <script src="/main.js" defer></script>
 </body>
 </html>

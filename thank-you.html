@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="thanks.metaTitle">Thank you · Manoj weds Indu</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Marcellus&family=Spectral:wght@300&family=Tiro+Telugu&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Hold the first paint for returning Telugu readers so English doesn't flash.
+      try { if (localStorage.getItem('lang') === 'te') d.classList.add('i18n-pending'); } catch (_) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+  <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+  </div>
+
+  <section class="closing dark" style="min-height:100svh;display:grid;place-items:center">
+    <div class="closing__inner">
+      <p class="closing__see" data-i18n-html="thanks.title">Thank you <span>for your reply</span></p>
+      <p class="closing__thanks" data-i18n="thanks.text">Your reply has reached the Tella Gorla &amp; Meesala families.</p>
+      <p style="margin-top:2.4rem"><a class="btn btn--gold" href="/" data-i18n="thanks.back">Back to the invitation</a></p>
+    </div>
+  </section>
+  <script src="/i18n.js" onerror="document.documentElement.classList.remove('i18n-pending')"></script>
+</body>
+</html>
