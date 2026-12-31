@@ -30,48 +30,21 @@
   const body = document.body;
   const entrance = document.getElementById('entrance');
   const openBtn = document.getElementById('openDoors');
-  let ytPlayer = null;
-  let playerReady = false;
-  let pendingPlay = false;
-  const SONG_START = 12; // skip Saregama intro
 
-  window.onYouTubeIframeAPIReady = function() {
-    ytPlayer = new YT.Player('yt-player', {
-      height: '0',
-      width: '0',
-      videoId: 'Vt_vPDnOK0k',
-      playerVars: { autoplay: 0, controls: 0, modestbranding: 1, start: SONG_START, playsinline: 1, rel: 0 },
-      events: {
-        onReady: function() {
-          playerReady = true;
-          if (pendingPlay) {
-            pendingPlay = false;
-            startSong();
-          }
-        }
-      }
-    });
-  };
-
-  function startSong() {
-    if (!ytPlayer || !playerReady) return;
-    try {
-      ytPlayer.playVideo();
-      setTimeout(() => {
-        if (ytPlayer && ytPlayer.seekTo) ytPlayer.seekTo(SONG_START, true);
-      }, 400);
-    } catch (e) { /* ignore */ }
-  }
+  // Local MP3 audio (reliable, no YouTube dependency)
+  const audio = new Audio('gogulu.mp3');
+  audio.preload = 'auto';
+  audio.volume = 0.85;
 
   function openDoors() {
     if (body.classList.contains('doors-open')) return;
     body.classList.add('doors-open');
 
-    // Play song reliably
-    if (playerReady) {
-      startSong();
-    } else {
-      pendingPlay = true;
+    // Play local song
+    audio.currentTime = 0;
+    const playPromise = audio.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(() => { /* user gesture required; ignore if blocked */ });
     }
 
     setTimeout(() => {
